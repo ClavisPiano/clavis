@@ -242,7 +242,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-ts-fsrs 5.4.2, MIT
+ts-fsrs 6.0.0, MIT
 https://github.com/open-spaced-repetition/ts-fsrs
 ==============================================================================
 

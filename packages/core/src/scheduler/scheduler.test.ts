@@ -121,7 +121,7 @@ describe("scheduler", () => {
 
   it("round-trips through ts-fsrs cards", () => {
     for (const c of replay(history)) {
-      expect(fromFsrsCard(toFsrsCard(c))).toEqual({ learningSteps: 0, ...c });
+      expect(fromFsrsCard(toFsrsCard(c), c.elapsedDays)).toEqual({ learningSteps: 0, ...c });
     }
   });
 
@@ -181,7 +181,7 @@ describe("rankDue", () => {
       fc.property(fc.array(item, { maxLength: 20 }), (raw) => {
         const items = raw.map((r, i) => ({
           itemId: `${r.itemId}${String(i)}`,
-          card: { ...s.newCard(0), due: r.due, stability: r.stability },
+          card: { ...s.newCard(T0), due: r.due, stability: r.stability },
         }));
         const out = rankDue(items, 10 * DAY);
         const dueSet = items.filter((i) => i.card.due <= 10 * DAY);

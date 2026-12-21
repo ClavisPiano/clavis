@@ -4,7 +4,7 @@ Clavis is an offline-first piano and ear-training PWA: a skill graph plus spaced
 
 ## Commands
 
-Run from the repo root. Use Node 22 and pnpm 10.
+Run from the repo root. Use Node 24 and pnpm 10.
 
 - `pnpm install`: install (CI uses `--frozen-lockfile`)
 - `pnpm check`: format:check, lint, typecheck, boundaries, test, in that order. Must pass before every PR
