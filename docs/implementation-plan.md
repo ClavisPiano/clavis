@@ -62,7 +62,7 @@ These are proposed decisions. Each is cheap to change now and expensive after M2
 
 | Area | Decision | Why |
 |---|---|---|
-| Package manager / runtime | pnpm workspaces, Node 22 LTS, TS `strict`, ESM only | Matches arch; one toolchain for web, worker and Node-side tests |
+| Package manager / runtime | pnpm workspaces, Node 24 LTS, TS `strict`, ESM only | Matches arch; one toolchain for web, worker and Node-side tests |
 | Boundaries | `dependency-cruiser` rules in CI: `core` imports no workspace package; `scoring` imports only `core` types; `audio`/`notation` never import `core` logic | Enforces arch section 3 mechanically, so agent PRs can't erode it |
 | Theory helpers | `core/theory` wraps `tonal` (keys, degrees, voicings, register clamping) | Generators and composer both need it; external libs are allowed in `core` |
 | Determinism | All randomness via an injected seeded RNG (`pure-rand` or a tiny xoshiro); all "now" via injected clock | Golden tests for composer, reproducible refolds |
