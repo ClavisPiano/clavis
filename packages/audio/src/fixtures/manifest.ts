@@ -21,7 +21,7 @@ export const TruthNoteSchema = z
     offsetMs: z.number().min(0).optional(),
   })
   .refine((n) => n.offsetMs === undefined || n.offsetMs > n.onsetMs, {
-    message: "offsetMs must be after onsetMs",
+    error: "offsetMs must be after onsetMs",
   });
 export type TruthNote = z.infer<typeof TruthNoteSchema>;
 
@@ -39,12 +39,12 @@ export const FixtureEntrySchema = z
     /** Register hint passed to the pipeline as `expectedRange`. */
     expectedRange: z
       .strictObject({ low: z.int().min(0).max(127), high: z.int().min(0).max(127) })
-      .refine((r) => r.low <= r.high, { message: "low must not exceed high" })
+      .refine((r) => r.low <= r.high, { error: "low must not exceed high" })
       .optional(),
     tags: z.array(z.string()).optional(),
   })
   .refine((e) => !e.file.startsWith("/") && !e.file.split("/").includes(".."), {
-    message: "file must be a relative path inside fixtures/audio",
+    error: "file must be a relative path inside fixtures/audio",
     path: ["file"],
   });
 export type FixtureEntry = z.infer<typeof FixtureEntrySchema>;
@@ -52,7 +52,7 @@ export type FixtureEntry = z.infer<typeof FixtureEntrySchema>;
 export const FixtureManifestSchema = z
   .array(FixtureEntrySchema)
   .refine((entries) => new Set(entries.map((e) => e.id)).size === entries.length, {
-    message: "fixture ids must be unique",
+    error: "fixture ids must be unique",
   });
 export type FixtureManifest = z.infer<typeof FixtureManifestSchema>;
 

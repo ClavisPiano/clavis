@@ -150,8 +150,10 @@
         type="button"
         onclick={() => {
           emit(midi);
-        }}>Emit {noteName(midi)}</button
+        }}
       >
+        Emit {noteName(midi)}
+      </button>
     {/each}
   </p>
 {/if}

@@ -34,7 +34,7 @@ export const PhraseSchema = z
     lastMeasure: z.int().min(1),
   })
   .refine((p) => p.firstMeasure <= p.lastMeasure, {
-    message: "a phrase must not end before it starts",
+    error: "a phrase must not end before it starts",
     path: ["lastMeasure"],
   });
 export type Phrase = z.infer<typeof PhraseSchema>;

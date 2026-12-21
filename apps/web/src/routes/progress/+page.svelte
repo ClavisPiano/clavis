@@ -124,16 +124,16 @@
       <h2 id="bm-h">Monthly benchmark</h2>
       {#if benchmarkDue}
         <p>
-          <a href={resolve("/progress/benchmarks/record")} data-testid="benchmark-record-link"
-            >Record this month's benchmark</a
-          >
+          <a href={resolve("/progress/benchmarks/record")} data-testid="benchmark-record-link">
+            Record this month's benchmark
+          </a>
         </p>
       {/if}
       {#if benchmarkCount > 0}
         <p>
-          <a href={resolve("/progress/benchmarks")} data-testid="benchmarks-link"
-            >Listen to your benchmarks</a
-          >
+          <a href={resolve("/progress/benchmarks")} data-testid="benchmarks-link">
+            Listen to your benchmarks
+          </a>
           <span class="muted">({benchmarkCount} {benchmarkCount === 1 ? "month" : "months"})</span>
         </p>
       {/if}

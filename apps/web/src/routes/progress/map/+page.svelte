@@ -152,9 +152,10 @@
           }}
         >
           <span class="title">{n.title}</span>
-          <span class="status"
-            ><span aria-hidden="true">{STATE_GLYPH[n.state]}</span> {STATE_LABEL[n.state]}</span
-          >
+          <span class="status">
+            <span aria-hidden="true">{STATE_GLYPH[n.state]}</span>
+            {STATE_LABEL[n.state]}
+          </span>
         </button>
       {/each}
     </div>

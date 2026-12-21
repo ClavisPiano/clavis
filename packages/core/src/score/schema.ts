@@ -69,7 +69,7 @@ export const StaffSpecSchema = z
     measures: z.array(z.array(z.union([ScoreNoteSchema, ScoreRestSchema]))),
   })
   .refine((s) => (s.clef === "percussion") === (s.lines === 1), {
-    message: "percussion clef requires 1 line and other clefs require 5",
+    error: "percussion clef requires 1 line and other clefs require 5",
     path: ["lines"],
   });
 export type StaffSpec = z.infer<typeof StaffSpecSchema>;
@@ -102,7 +102,7 @@ export const ScoreSpecSchema = z
       const ids = scoreNoteIds(s);
       return new Set(ids).size === ids.length;
     },
-    { message: "note ids must be unique across the score", path: ["staves"] },
+    { error: "note ids must be unique across the score", path: ["staves"] },
   )
   .superRefine((s, ctx) => {
     const [upper, lower] = s.staves;

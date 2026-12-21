@@ -176,17 +176,18 @@
       {/if}
       <fieldset>
         <legend>Import mode for {pendingName}</legend>
-        <label
-          ><input type="radio" bind:group={mode} value="merge" /> Merge (append, skips known events)</label
-        >
-        <label
-          ><input type="radio" bind:group={mode} value="replace" /> Replace (delete this device's events
-          first)</label
-        >
+        <label>
+          <input type="radio" bind:group={mode} value="merge" /> Merge (append, skips known events)
+        </label>
+        <label>
+          <input type="radio" bind:group={mode} value="replace" /> Replace (delete this device's events
+          first)
+        </label>
       </fieldset>
       <p>
-        <button type="button" data-testid="import" disabled={busy} onclick={doImport}>Import</button
-        >
+        <button type="button" data-testid="import" disabled={busy} onclick={doImport}>
+          Import
+        </button>
       </p>
     {/if}
     <p role="status" data-testid="import-status">{importStatus}</p>
@@ -237,8 +238,9 @@
       <div class="scroll">
         <table data-testid="due">
           <thead>
-            <tr><th>Item</th><th>Node</th><th>Due</th><th>Overdueness</th><th>Stability (d)</th></tr
-            >
+            <tr>
+              <th>Item</th><th>Node</th><th>Due</th><th>Overdueness</th><th>Stability (d)</th>
+            </tr>
           </thead>
           <tbody>
             {#each dueList as row (row.itemId)}
@@ -280,9 +282,9 @@
     <h2>Median duration per generator</h2>
     <div class="scroll">
       <table data-testid="durations">
-        <thead
-          ><tr><th>Generator</th><th>Median (s)</th><th>Samples</th><th>Implemented</th></tr></thead
-        >
+        <thead>
+          <tr><th>Generator</th><th>Median (s)</th><th>Samples</th><th>Implemented</th></tr>
+        </thead>
         <tbody>
           {#each durationRows(snap, graph) as d (d.generator)}
             <tr>

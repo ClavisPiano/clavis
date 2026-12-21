@@ -96,9 +96,9 @@
 
   <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the base path is resolved in href; only the query string is added -->
   <a class="button primary" {href} data-sveltekit-reload data-testid="practice-start">
-    <strong
-      >Practise {chosen.length === 0 ? "everything" : `${String(chosen.length)} selected`}</strong
-    >
+    <strong>
+      Practise {chosen.length === 0 ? "everything" : `${String(chosen.length)} selected`}
+    </strong>
   </a>
   <p><a href={resolve("/")}>Back to home</a></p>
 {/if}

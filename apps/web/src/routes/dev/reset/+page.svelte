@@ -78,8 +78,10 @@
       type="button"
       data-testid="reset-progress"
       disabled={learner.status !== "ready" || busy}
-      onclick={() => (confirming = "progress")}>Reset progress...</button
+      onclick={() => (confirming = "progress")}
     >
+      Reset progress...
+    </button>
   </section>
 
   <section>
@@ -92,8 +94,10 @@
       type="button"
       data-testid="reset-everything"
       disabled={learner.status !== "ready" || busy}
-      onclick={() => (confirming = "everything")}>Reset everything...</button
+      onclick={() => (confirming = "everything")}
     >
+      Reset everything...
+    </button>
   </section>
 
   {#if confirming}
@@ -118,11 +122,13 @@
           disabled={busy}
           onclick={() => {
             if (confirming) void run(confirming);
-          }}>Reset</button
+          }}
         >
-        <button type="button" disabled={busy} onclick={() => (confirming = undefined)}
-          >Cancel</button
-        >
+          Reset
+        </button>
+        <button type="button" disabled={busy} onclick={() => (confirming = undefined)}>
+          Cancel
+        </button>
       </p>
     </div>
   {/if}

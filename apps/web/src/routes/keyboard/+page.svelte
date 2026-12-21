@@ -92,24 +92,30 @@
     data-testid="hear-key"
     onclick={() => {
       hear(keySpec(key));
-    }}>Hear the key</button
+    }}
   >
+    Hear the key
+  </button>
   <button
     type="button"
     class="secondary"
     data-testid="hear-home-chord"
     onclick={() => {
       hear(homeChordSpec(key));
-    }}>Home chord</button
+    }}
   >
+    Home chord
+  </button>
   <button
     type="button"
     class="secondary"
     data-testid="hear-home-note"
     onclick={() => {
       hear(homeNoteSpec(key));
-    }}>Home note</button
+    }}
   >
+    Home note
+  </button>
 </div>
 
 <div class="board" data-testid="keyboard-board">

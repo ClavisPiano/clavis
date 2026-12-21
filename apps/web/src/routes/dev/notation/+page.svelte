@@ -165,9 +165,9 @@
   <h2>Results</h2>
   <table data-testid="bench-table">
     <tbody>
-      <tr
-        ><th scope="row">Cold init (worker create to ready)</th><td>{results.coldInitMs} ms</td></tr
-      >
+      <tr>
+        <th scope="row">Cold init (worker create to ready)</th><td>{results.coldInitMs} ms</td>
+      </tr>
       <tr><th scope="row">First render</th><td>{results.firstRenderMs} ms</td></tr>
       <tr>
         <th scope="row">Warm round trip p50 / p95 / max ({results.warmRenders} renders)</th>

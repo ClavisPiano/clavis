@@ -72,20 +72,26 @@
     type="button"
     onclick={() => {
       play("cadence");
-    }}>Play cadence</button
+    }}
   >
+    Play cadence
+  </button>
   <button
     type="button"
     onclick={() => {
       play("scale");
-    }}>Play scale</button
+    }}
   >
+    Play scale
+  </button>
   <button
     type="button"
     onclick={() => {
       player.stop();
-    }}>Stop</button
+    }}
   >
+    Stop
+  </button>
 </p>
 
 <dl>

@@ -46,7 +46,7 @@ export const CardExampleSchema = z.discriminatedUnion("kind", [
       afterCadence: z.boolean(),
     })
     .refine((e) => e.romans.every((r) => isRomanInMode(e.mode ?? "major", r)), {
-      message: "unknown Roman numeral for the mode",
+      error: "unknown Roman numeral for the mode",
       path: ["romans"],
     }),
   /** A rhythm on one pitch, after four count-in clicks. Onsets in beats from the downbeat. */

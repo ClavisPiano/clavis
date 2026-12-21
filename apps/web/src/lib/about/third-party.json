@@ -6,16 +6,16 @@
     "license": "LGPL-3.0-or-later",
     "use": "Music notation engraver (WebAssembly), loaded as a separate worker file",
     "homepage": "https://www.verovio.org",
-    "source": "https://github.com/rism-digital/verovio/tree/version-6.3.0",
+    "source": "https://github.com/rism-digital/verovio/tree/version-6.4.1",
     "packages": [
       {
         "name": "verovio",
-        "version": "6.3.0"
+        "version": "6.4.1"
       }
     ],
     "extraTexts": ["lgpl-3.0.txt", "gpl-3.0.txt"],
     "fallback": {
-      "text": "Verovio is licensed under the GNU Lesser General Public License, version 3 or (at your option) any later version. The npm package declares this licence and names its authors as Laurent Pugin and others, but ships no licence file. The full text of the LGPL, and of the GPL it builds on, is at the end of this document. The source code of this exact version is at https://github.com/rism-digital/verovio/tree/version-6.3.0 ."
+      "text": "Verovio is licensed under the GNU Lesser General Public License, version 3 or (at your option) any later version. The npm package declares this licence and names its authors as Laurent Pugin and others, but ships no licence file. The full text of the LGPL, and of the GPL it builds on, is at the end of this document. The source code of this exact version is at https://github.com/rism-digital/verovio/tree/version-6.4.1 ."
     }
   },
   {
@@ -29,7 +29,7 @@
     "packages": [
       {
         "name": "smplr",
-        "version": "1.1.0"
+        "version": "1.2.1"
       }
     ],
     "fallback": {
@@ -47,7 +47,7 @@
     "packages": [
       {
         "name": "@tonaljs/key",
-        "version": "4.10.0"
+        "version": "4.14.0"
       },
       {
         "name": "@tonaljs/midi",
@@ -55,7 +55,7 @@
       },
       {
         "name": "@tonaljs/note",
-        "version": "4.11.0"
+        "version": "4.14.0"
       },
       {
         "name": "@tonaljs/pitch",
@@ -105,7 +105,7 @@
     "packages": [
       {
         "name": "zod",
-        "version": "4.6.5"
+        "version": "4.6.7"
       }
     ]
   },
@@ -120,7 +120,7 @@
     "packages": [
       {
         "name": "dexie",
-        "version": "4.4.6"
+        "version": "4.4.7"
       }
     ]
   },

@@ -159,8 +159,10 @@
       <a
         class="button"
         href={resolve("/progress/benchmarks/record")}
-        data-testid="benchmark-record-link">Record this month's benchmark</a
+        data-testid="benchmark-record-link"
       >
+        Record this month's benchmark
+      </a>
     </p>
   {/if}
 
@@ -185,9 +187,9 @@
             }}
           >
             <strong>{titleOf(g.pieceId)}</strong>
-            <span class="muted" data-testid="benchmark-months"
-              >{g.benchmarks.map((b) => monthLabel(b.month)).join(", ")}</span
-            >
+            <span class="muted" data-testid="benchmark-months">
+              {g.benchmarks.map((b) => monthLabel(b.month)).join(", ")}
+            </span>
           </button>
         </li>
       {/each}
@@ -262,8 +264,10 @@
               data-testid="play-both"
               data-sequence={sequence ?? ""}
               disabled={latestAudio.status !== "ready" || earlierAudio.status !== "ready"}
-              onclick={playBoth}>Play one after the other</button
+              onclick={playBoth}
             >
+              Play one after the other
+            </button>
           </p>
         {/if}
       </section>

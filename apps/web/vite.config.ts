@@ -20,6 +20,9 @@ function buildId(): string {
 
 // SvelteKit 3 reads its configuration from the plugin options (no svelte.config.js).
 export default defineConfig({
+  // SvelteKit 3.4 takes the project root from here, else process.cwd(), which is the repo root when
+  // Vitest runs every project from there.
+  root: import.meta.dirname,
   define: { __BUILD_ID__: JSON.stringify(buildId()) },
   plugins: [
     sveltekit({
