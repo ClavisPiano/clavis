@@ -29,6 +29,8 @@ export function isTranscriptionAsset(path: string): boolean {
 /**
  * Splits manifest paths into the versioned precache list, the notation assets (cached at runtime
  * and warmed after the first online load) and the transcription assets (cached at runtime only).
+ * Worker chunks go with the notation assets: only the Verovio worker imports one today, and
+ * SvelteKit 3.4 started listing them in the manifest (before, the warm-up crawl found them).
  */
 export function splitPrecache(paths: readonly string[]): {
   precache: string[];
@@ -39,7 +41,7 @@ export function splitPrecache(paths: readonly string[]): {
   const notation: string[] = [];
   const transcription: string[] = [];
   for (const path of paths) {
-    if (isNotationAsset(path)) notation.push(path);
+    if (isNotationAsset(path) || isWorkerChunk(path)) notation.push(path);
     else if (isTranscriptionAsset(path)) transcription.push(path);
     else precache.push(path);
   }
@@ -54,7 +56,7 @@ export const WARM_NOTATION_MESSAGE = "WARM_NOTATION";
  * are not listed in the SvelteKit manifest, yet the notation worker cannot start without them.
  */
 export function isWorkerChunk(path: string): boolean {
-  return path.includes("/_app/immutable/workers/chunks/");
+  return path.includes("_app/immutable/workers/chunks/");
 }
 
 /**

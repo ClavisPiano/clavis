@@ -44,6 +44,13 @@ describe("precache split", () => {
     expect(notation).toEqual(["_app/immutable/workers/verovio.worker-Qw12Er.js", "verovio.wasm"]);
   });
 
+  it("sends worker chunks listed in the manifest to the notation assets, not the precache", () => {
+    const chunk = "_app/immutable/workers/chunks/D7TJS_Uy.js";
+    const { precache, notation } = splitPrecache([...MANIFEST, chunk]);
+    expect(notation).toContain(chunk);
+    expect(precache).not.toContain(chunk);
+  });
+
   it("keeps everything else, in order", () => {
     const { precache, notation } = splitPrecache(MANIFEST);
     expect(precache).toEqual([
