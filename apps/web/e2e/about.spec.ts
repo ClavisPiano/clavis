@@ -35,7 +35,7 @@ test("settings links to the licences and source page", async ({ page }) => {
   await expect(verovio).toContainText("Lesser General Public License");
   await expect(page.getByTestId("lgpl-source")).toHaveAttribute(
     "href",
-    "https://github.com/rism-digital/verovio/tree/version-6.3.0",
+    "https://github.com/rism-digital/verovio/tree/version-6.4.1",
   );
   await expect(page.getByTestId("lib-dexie")).toContainText("Apache-2.0");
   await expect(page.getByTestId("asset-splendid-grand-piano")).toContainText("Public domain");
@@ -46,7 +46,7 @@ test("the full licence texts load on demand", async ({ page }) => {
   await expect(page.getByTestId("notices-text")).toHaveCount(0);
   await page.getByTestId("notices").locator("summary").click();
   const text = page.getByTestId("notices-text");
-  await expect(text).toContainText("verovio 6.3.0, LGPL-3.0-or-later");
+  await expect(text).toContainText("verovio 6.4.1, LGPL-3.0-or-later");
   await expect(text).toContainText("GNU LESSER GENERAL PUBLIC LICENSE");
   await expect(text).toContainText("GNU GENERAL PUBLIC LICENSE");
 });

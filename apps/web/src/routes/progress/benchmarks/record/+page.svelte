@@ -224,13 +224,15 @@
           class="button"
           data-testid="record-start"
           disabled={phase === "starting"}
-          onclick={() => void record()}>Start recording</button
+          onclick={() => void record()}
         >
+          Start recording
+        </button>
       {:else if phase === "recording"}
         <button type="button" class="button" data-testid="record-stop" onclick={stop}>Stop</button>
-        <span class="timer" data-testid="record-timer" role="timer" aria-live="off"
-          >{clockLabel(elapsedMs)} / {clockLabel(MAX_BENCHMARK_MS)}</span
-        >
+        <span class="timer" data-testid="record-timer" role="timer" aria-live="off">
+          {clockLabel(elapsedMs)} / {clockLabel(MAX_BENCHMARK_MS)}
+        </span>
       {:else if take && takeUrl}
         <audio controls src={takeUrl} data-testid="record-preview"></audio>
         <div class="row">
@@ -239,15 +241,19 @@
             class="button"
             data-testid="record-save"
             disabled={phase === "saving"}
-            onclick={() => void save()}>Save benchmark</button
+            onclick={() => void save()}
           >
+            Save benchmark
+          </button>
           <button
             type="button"
             class="button secondary"
             data-testid="record-again"
             disabled={phase === "saving"}
-            onclick={() => void record()}>Record again</button
+            onclick={() => void record()}
           >
+            Record again
+          </button>
         </div>
       {/if}
     </div>

@@ -121,7 +121,7 @@ describe("scheduler", () => {
 
   it("round-trips through ts-fsrs cards", () => {
     for (const c of replay(history)) {
-      expect(fromFsrsCard(toFsrsCard(c))).toEqual({ learningSteps: 0, ...c });
+      expect(fromFsrsCard(toFsrsCard(c), c.elapsedDays)).toEqual({ learningSteps: 0, ...c });
     }
   });
 
@@ -134,6 +134,21 @@ describe("scheduler", () => {
     expect(r2).toBeLessThan(r1);
     expect(s.isDue(c, c.due - 1)).toBe(false);
     expect(s.isDue(c, c.due)).toBe(true);
+  });
+
+  it.each([
+    ["no gap", 0, 0],
+    ["same day", 6 * 3_600_000, 0],
+    ["just under two days", 1.9 * DAY, 1],
+    ["thirty days", 30 * DAY, 30],
+  ])("derives elapsedDays as whole days since the last review: %s", (_name, gap, days) => {
+    const first = s.review(s.newCard(T0), "good", T0);
+    expect(first.elapsedDays).toBe(0);
+    expect(s.review(first, "good", T0 + gap).elapsedDays).toBe(days);
+  });
+
+  it("rejects epoch 0, which ts-fsrs 6 treats as an invalid Date", () => {
+    expect(() => s.newCard(0)).toThrow();
   });
 
   it("maximum interval limits growth", () => {
@@ -181,7 +196,7 @@ describe("rankDue", () => {
       fc.property(fc.array(item, { maxLength: 20 }), (raw) => {
         const items = raw.map((r, i) => ({
           itemId: `${r.itemId}${String(i)}`,
-          card: { ...s.newCard(0), due: r.due, stability: r.stability },
+          card: { ...s.newCard(T0), due: r.due, stability: r.stability },
         }));
         const out = rankDue(items, 10 * DAY);
         const dueSet = items.filter((i) => i.card.due <= 10 * DAY);

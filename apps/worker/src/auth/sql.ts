@@ -1,7 +1,7 @@
 /**
  * The small async SQL surface the auth repository needs. D1 is async (`prepare().bind().run()`),
  * so the repository is written against this interface. Production wraps D1 with `d1Sql`; tests
- * use a Node 22 `node:sqlite` implementation (see `test-support.ts`).
+ * use a Node 24 `node:sqlite` implementation (see `test-support.ts`).
  */
 export interface Statement {
   query: string;

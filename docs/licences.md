@@ -74,7 +74,7 @@
 
 ## Verovio
 
-- Version 6.3.0, LGPL-3.0-or-later (https://github.com/rism-digital/verovio, npm `verovio`). Music
+- Version 6.4.1, LGPL-3.0-or-later (https://github.com/rism-digital/verovio, npm `verovio`). Music
   notation engraver compiled to WASM. Used by the T3.2 notation spike in `apps/web`
   (`src/lib/notation/verovio.worker.ts`); the keep-or-fallback decision is in
   `docs/spikes/notation.md`.

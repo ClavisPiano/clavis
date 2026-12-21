@@ -13,7 +13,7 @@ Deploys run in Cloudflare Workers Builds, connected to this repository from the 
 | Deploy command | `pnpm --filter @clavis/worker run deploy:ci` |
 | Non-production branch deploy command | `npx wrangler versions upload --config apps/worker/wrangler.jsonc --var VERSION:$WORKERS_CI_COMMIT_SHA` |
 | Production branch | `main` |
-| Build variable | `NODE_VERSION=22` if `.nvmrc` is not picked up |
+| Build variable | `NODE_VERSION=24` if `.nvmrc` is not picked up |
 
 - The Worker name in the dashboard must match `name` in `apps/worker/wrangler.jsonc` (`clavis`), or the build fails.
 - The static assets directory comes from `wrangler.jsonc` (`../web/build`, relative to the config file), so no output directory is set in the dashboard.

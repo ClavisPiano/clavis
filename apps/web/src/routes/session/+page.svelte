@@ -392,14 +392,18 @@
           type="button"
           class="primary"
           data-testid="headphones-yes"
-          onclick={() => machine?.answerHeadphones(true)}>Yes</button
+          onclick={() => machine?.answerHeadphones(true)}
         >
+          Yes
+        </button>
         <button
           type="button"
           class="secondary"
           data-testid="headphones-no"
-          onclick={() => machine?.answerHeadphones(false)}>No</button
+          onclick={() => machine?.answerHeadphones(false)}
         >
+          No
+        </button>
       </div>
     {:else if view.kind === "preparing"}
       <p class="status" aria-live="polite">Getting ready...</p>
@@ -510,8 +514,10 @@
                 expected?.play?.kind === "rhythm" ? (expected.play.pitch ?? 60) : 60,
                 e.timeStamp,
               );
-            }}>Tap</button
+            }}
           >
+            Tap
+          </button>
         {/if}
         {#if view.item.keyNotes}
           <!-- eslint-disable-next-line @typescript-eslint/no-confusing-void-expression -- rendering a local snippet -->
@@ -750,8 +756,9 @@
           <button type="button" class="primary" data-testid="finish-cancel" onclick={cancelFinish}>
             Keep going
           </button>
-          <button type="button" data-testid="finish-end" onclick={confirmFinish}>End session</button
-          >
+          <button type="button" data-testid="finish-end" onclick={confirmFinish}>
+            End session
+          </button>
         </div>
       </section>
     {:else if view.kind === "paused"}

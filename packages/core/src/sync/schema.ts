@@ -21,7 +21,7 @@ export const MAX_PULL_LIMIT = 1000;
 /** An event as it travels over the wire: envelope fields plus an opaque payload. */
 export const SyncEnvelope = z
   .looseObject(envelopeShape)
-  .refine((e) => !Object.hasOwn(e, "userId"), { message: "events must not carry userId" })
+  .refine((e) => !Object.hasOwn(e, "userId"), { error: "events must not carry userId" })
   .superRefine((e, ctx) => {
     const known = parseEvent(e);
     if (known.ok) return;

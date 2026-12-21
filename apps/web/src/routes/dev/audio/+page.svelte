@@ -478,20 +478,26 @@
       type="button"
       onclick={() => {
         play(CADENCE, "C major cadence");
-      }}>Play C major cadence</button
+      }}
     >
+      Play C major cadence
+    </button>
     <button
       type="button"
       onclick={() => {
         play(A4, "A4");
-      }}>Play single A4</button
+      }}
     >
+      Play single A4
+    </button>
     <button
       type="button"
       onclick={() => {
         player.stop();
-      }}>Stop</button
+      }}
     >
+      Stop
+    </button>
   </div>
   <p>
     Context: <strong data-testid="ctx-state">{ctxState}</strong>. Samples:
@@ -510,15 +516,15 @@
 <section>
   <h2>4. Microphone</h2>
   <div class="checks">
-    <label
-      ><input type="checkbox" bind:checked={echoCancellation} disabled={micOn} /> echoCancellation</label
-    >
-    <label
-      ><input type="checkbox" bind:checked={noiseSuppression} disabled={micOn} /> noiseSuppression</label
-    >
-    <label
-      ><input type="checkbox" bind:checked={autoGainControl} disabled={micOn} /> autoGainControl</label
-    >
+    <label>
+      <input type="checkbox" bind:checked={echoCancellation} disabled={micOn} /> echoCancellation
+    </label>
+    <label>
+      <input type="checkbox" bind:checked={noiseSuppression} disabled={micOn} /> noiseSuppression
+    </label>
+    <label>
+      <input type="checkbox" bind:checked={autoGainControl} disabled={micOn} /> autoGainControl
+    </label>
   </div>
   <div class="row">
     <button type="button" disabled={busy || micOn} onclick={startMic}>Start mic</button>
@@ -549,9 +555,9 @@
     Keep the room quiet. Measures 1 s of silence, then plays the cadence and records the input peak.
     Also listen: did the volume or output route change after the mic opened?
   </p>
-  <button type="button" disabled={busy || !micOn} onclick={bleedTest}
-    >Play cadence with mic open</button
-  >
+  <button type="button" disabled={busy || !micOn} onclick={bleedTest}>
+    Play cadence with mic open
+  </button>
   {#if bleed}
     <p data-testid="bleed">
       Silence peak {toDb(bleed.silencePeak).toFixed(1)} dBFS, playback peak

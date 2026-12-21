@@ -283,9 +283,9 @@
     {#if steps.keepGoing}
       <a class="button primary" href={resolve("/session?practice=1")} data-testid="keep-going">
         <strong>Keep going</strong>
-        <span
-          >{minutesLabel(steps.keepGoingSec)} of extra practice, your review schedule stays as it is</span
-        >
+        <span>
+          {minutesLabel(steps.keepGoingSec)} of extra practice, your review schedule stays as it is
+        </span>
       </a>
     {/if}
     {#if steps.learn}
@@ -338,9 +338,9 @@
       Record yourself playing one piece, start to finish. Next to earlier months, you can hear how
       far you have come.
     </p>
-    <a href={resolve("/progress/benchmarks/record")} data-testid="benchmark-record-link"
-      >Record this month's benchmark</a
-    >
+    <a href={resolve("/progress/benchmarks/record")} data-testid="benchmark-record-link">
+      Record this month's benchmark
+    </a>
   </section>
 {/if}
 

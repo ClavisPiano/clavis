@@ -409,16 +409,16 @@
 </ol>
 
 <fieldset disabled={status === "recording" || status === "analysing"}>
-  <label
-    >Instrument
+  <label>
+    Instrument
     <select bind:value={instrument} data-testid="rec-instrument">
       <option value="acoustic-piano">Acoustic piano</option>
       <option value="digital-piano">Digital piano</option>
       <option value="voice">Voice</option>
     </select>
   </label>
-  <label
-    >Take
+  <label>
+    Take
     <select bind:value={slug} data-testid="rec-take">
       {#each takes as t (t.slug)}
         <option value={t.slug}>{t.label}</option>
@@ -426,8 +426,8 @@
     </select>
   </label>
   {#if instrument !== "voice"}
-    <label
-      >Keyboard
+    <label>
+      Keyboard
       <select
         value={presetName}
         data-testid="rec-range"
@@ -444,8 +444,8 @@
       </select>
     </label>
     <div class="inline">
-      <label
-        >Lowest key
+      <label>
+        Lowest key
         <select
           value={range.low}
           data-testid="rec-range-low"
@@ -459,8 +459,8 @@
           {/each}
         </select>
       </label>
-      <label
-        >Highest key
+      <label>
+        Highest key
         <select
           value={range.high}
           data-testid="rec-range-high"
@@ -500,15 +500,15 @@
   </p>
   <p>
     {#if take.cadenceTonic !== undefined}
-      <button type="button" onclick={cadence} disabled={status !== "idle" && status !== "done"}
-        >Play cadence</button
-      >
+      <button type="button" onclick={cadence} disabled={status !== "idle" && status !== "done"}>
+        Play cadence
+      </button>
     {/if}
     {#if status === "recording"}
       {#if skipNote}
-        <button type="button" class="button" onclick={() => skipNote?.()} data-testid="rec-skip"
-          >Skip note</button
-        >
+        <button type="button" class="button" onclick={() => skipNote?.()} data-testid="rec-skip">
+          Skip note
+        </button>
       {/if}
       <button type="button" class="button" onclick={stop} data-testid="rec-stop">Stop</button>
     {:else}
@@ -517,8 +517,10 @@
         class="button primary"
         onclick={record}
         disabled={status === "analysing"}
-        data-testid="rec-start">Record</button
+        data-testid="rec-start"
       >
+        Record
+      </button>
     {/if}
   </p>
 {/if}

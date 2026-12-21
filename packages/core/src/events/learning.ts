@@ -45,7 +45,7 @@ export const SessionKeySchema = z
     tonic: z.string(),
     mode: z.enum(["major", "minor"]),
   })
-  .refine(isValidKey, { message: "unsupported key" });
+  .refine(isValidKey, { error: "unsupported key" });
 
 export const KeyFamilySchema = z.enum(["A", "B", "C"]);
 export const BlockSchema = z.enum(["orient", "ear", "read", "apply"]);
@@ -151,7 +151,7 @@ export const PieceCompletedV1 = z
     correctPhrases: z.int().min(0),
   })
   .refine((e) => e.correctPhrases <= e.phrases, {
-    message: "correctPhrases cannot exceed phrases",
+    error: "correctPhrases cannot exceed phrases",
     path: ["correctPhrases"],
   });
 
@@ -247,7 +247,7 @@ export const BenchmarkRecordedV1 = z
     sizeBytes: z.int().min(1).max(MAX_BLOB_BYTES),
   })
   .refine((e) => BENCHMARK_BLOB_KEY_REGEX.exec(e.blobKey)?.[1] === e.benchmarkId, {
-    message: "blobKey must name the benchmark id",
+    error: "blobKey must name the benchmark id",
     path: ["blobKey"],
   });
 export type BenchmarkRecorded = z.infer<typeof BenchmarkRecordedV1>;

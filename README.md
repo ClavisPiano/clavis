@@ -8,7 +8,7 @@ Clavis is an offline-first piano and ear-training PWA. It builds a model of what
 
 ## Quickstart
 
-Requires Node 22 (see `.nvmrc`) and pnpm 10 (`corepack enable` picks the pinned version).
+Requires Node 24 (see `.nvmrc`) and pnpm 10 (`corepack enable` picks the pinned version).
 
 ```sh
 pnpm install

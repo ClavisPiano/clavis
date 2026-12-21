@@ -62,8 +62,8 @@ describe("third-party data", () => {
     const lgpl = THIRD_PARTY_LIBRARIES.filter(isLgpl);
     expect(lgpl.map((e) => e.id)).toEqual(["verovio"]);
     const [verovio] = lgpl;
-    expect(verovio?.packages.map((p) => p.version)).toEqual(["6.3.0"]);
-    expect(verovio?.source).toBe("https://github.com/rism-digital/verovio/tree/version-6.3.0");
+    expect(verovio?.packages.map((p) => p.version)).toEqual(["6.4.1"]);
+    expect(verovio?.source).toBe("https://github.com/rism-digital/verovio/tree/version-6.4.1");
     expect(verovio?.extraTexts).toEqual(["lgpl-3.0.txt", "gpl-3.0.txt"]);
   });
 
@@ -73,7 +73,7 @@ describe("third-party data", () => {
       if (entry === undefined) throw new Error(`no entry ${id}`);
       return displayVersion(entry);
     };
-    expect(versionOf("zod")).toBe("4.6.5");
+    expect(versionOf("zod")).toBe("4.6.7");
     expect(versionOf("tonal")).toBeUndefined();
     expect(versionOf("piece-library")).toBeUndefined();
   });

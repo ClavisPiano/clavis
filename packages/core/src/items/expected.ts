@@ -65,7 +65,7 @@ export const LineTargetSchema = z
     beatsPerBar: z.int().positive(),
   })
   .refine((l) => l.midi.length === l.onsetsBeats.length, {
-    message: "a line needs one onset per note",
+    error: "a line needs one onset per note",
     path: ["onsetsBeats"],
   });
 export type LineTarget = z.infer<typeof LineTargetSchema>;
@@ -138,7 +138,7 @@ export const PerformanceTargetSchema = z
     beatsPerBar: z.int().positive(),
   })
   .refine((p) => new Set(p.notes.map((n) => n.id)).size === p.notes.length, {
-    message: "performance note ids must be unique",
+    error: "performance note ids must be unique",
     path: ["notes"],
   });
 export type PerformanceTarget = z.infer<typeof PerformanceTargetSchema>;
@@ -163,10 +163,10 @@ export const ChoiceTargetSchema = z
     correct: z.string().min(1),
   })
   .refine((c) => new Set(c.options.map((o) => o.id)).size === c.options.length, {
-    message: "choice option ids must be unique",
+    error: "choice option ids must be unique",
   })
   .refine((c) => c.options.some((o) => o.id === c.correct), {
-    message: "correct must be one of the options",
+    error: "correct must be one of the options",
   });
 export type ChoiceTarget = z.infer<typeof ChoiceTargetSchema>;
 
@@ -215,6 +215,6 @@ export const ExpectedResponseSchema = z
     responseWindowMs: z.int().positive(),
   })
   .refine((e) => e.sing !== undefined || e.play !== undefined, {
-    message: "expected response needs a sing or play target",
+    error: "expected response needs a sing or play target",
   });
 export type ExpectedResponse = z.infer<typeof ExpectedResponseSchema>;

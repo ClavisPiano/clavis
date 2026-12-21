@@ -44,7 +44,7 @@ describe("licences and source code page", () => {
       expect(within(row).getByText(entry.license)).toBeTruthy();
     }
     const dexie = screen.getByTestId("lib-dexie");
-    expect(dexie.textContent).toContain("4.4.6");
+    expect(dexie.textContent).toContain("4.4.7");
     expect(within(dexie).getByText("Source").getAttribute("href")).toBe(
       "https://github.com/dexie/Dexie.js",
     );
@@ -56,7 +56,7 @@ describe("licences and source code page", () => {
     expect(notice.textContent).toContain("Lesser General Public");
     expect(notice.textContent).toContain("replace it with your own build");
     expect(screen.getByTestId("lgpl-source").getAttribute("href")).toBe(
-      "https://github.com/rism-digital/verovio/tree/version-6.3.0",
+      "https://github.com/rism-digital/verovio/tree/version-6.4.1",
     );
   });
 
@@ -68,6 +68,6 @@ describe("licences and source code page", () => {
     await fireEvent(details, new Event("toggle"));
     const text = await waitFor(() => screen.getByTestId("notices-text"));
     expect(text.textContent).toContain("GNU LESSER GENERAL PUBLIC LICENSE");
-    expect(text.textContent).toContain("verovio 6.3.0, LGPL-3.0-or-later");
+    expect(text.textContent).toContain("verovio 6.4.1, LGPL-3.0-or-later");
   });
 });
