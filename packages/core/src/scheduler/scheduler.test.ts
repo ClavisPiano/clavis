@@ -136,6 +136,21 @@ describe("scheduler", () => {
     expect(s.isDue(c, c.due)).toBe(true);
   });
 
+  it.each([
+    ["no gap", 0, 0],
+    ["same day", 6 * 3_600_000, 0],
+    ["just under two days", 1.9 * DAY, 1],
+    ["thirty days", 30 * DAY, 30],
+  ])("derives elapsedDays as whole days since the last review: %s", (_name, gap, days) => {
+    const first = s.review(s.newCard(T0), "good", T0);
+    expect(first.elapsedDays).toBe(0);
+    expect(s.review(first, "good", T0 + gap).elapsedDays).toBe(days);
+  });
+
+  it("rejects epoch 0, which ts-fsrs 6 treats as an invalid Date", () => {
+    expect(() => s.newCard(0)).toThrow();
+  });
+
   it("maximum interval limits growth", () => {
     // ts-fsrs keeps good > hard by at least a day, so the cap can be exceeded by one.
     const run = (sched: ReturnType<typeof createScheduler>) => {
