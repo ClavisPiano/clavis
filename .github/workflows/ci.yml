@@ -127,11 +127,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: ./.github/actions/setup
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ env.BROWSER }}-${{ hashFiles('pnpm-lock.yaml') }}
-      # With a warm cache this skips the browser download but still installs the system packages.
+      # No browser cache: the download takes seconds, and a build cached on one ubuntu-latest image
+      # does not launch after GitHub moves the label to a newer Ubuntu.
       - run: pnpm --filter @clavis/web exec playwright install --with-deps "$BROWSER"
       - run: >-
           pnpm --filter @clavis/web exec playwright test
