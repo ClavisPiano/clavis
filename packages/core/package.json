@@ -12,9 +12,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@tonaljs/key": "4.10.0",
-    "@tonaljs/note": "4.11.0",
-    "ts-fsrs": "6.0.0",
+    "@tonaljs/key": "4.15.2",
+    "@tonaljs/note": "4.14.3",
+    "ts-fsrs": "6.0.1",
     "zod": "4.6.7"
   }
 }
